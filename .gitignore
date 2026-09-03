@@ -7,6 +7,7 @@ dist/
 # Logs & temp directories
 *.log
 .agents/
+VIDEOHERO/
 tmp_pdf_text/
 .DS_Store
 Thumbs.db
