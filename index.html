@@ -2635,51 +2635,71 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </script>
 <script>
 (function() {
-  function initHeroVideos() {
-    var vList = document.querySelectorAll('.elementor-background-video-hosted');
-    vList.forEach(function(v) {
-      v.muted = true;
-      v.defaultMuted = true;
-      v.loop = true;
-      v.playsInline = true;
-      v.setAttribute('muted', '');
-      v.setAttribute('autoplay', '');
-      v.setAttribute('playsinline', '');
+  function initOptimizedHeroVideo() {
+    var isMobile = window.innerWidth <= 767;
+    var activeHero = isMobile 
+      ? document.querySelector('.elementor-element-3208b54 .elementor-background-video-hosted')
+      : document.querySelector('.elementor-element-4f20d1d4 .elementor-background-video-hosted');
 
-      function tryPlay() {
-        var p = v.play();
-        if (p !== undefined) {
-          p.catch(function() {
-            // Autoplay blocked: wait for first user gesture
-          });
-        }
-      }
+    // Deactivate the inactive video completely to save 50% CPU/RAM
+    var inactiveVideo = isMobile
+      ? document.querySelector('.elementor-element-4f20d1d4 .elementor-background-video-hosted')
+      : document.querySelector('.elementor-element-3208b54 .elementor-background-video-hosted');
+    if (inactiveVideo) {
+      try {
+        inactiveVideo.pause();
+        inactiveVideo.removeAttribute('src');
+        inactiveVideo.load();
+        if (inactiveVideo.parentElement) inactiveVideo.parentElement.style.display = 'none';
+      } catch(e) {}
+    }
 
-      v.addEventListener('loadedmetadata', tryPlay);
-      v.addEventListener('canplay', tryPlay);
-      v.addEventListener('canplaythrough', tryPlay);
+    if (!activeHero) return;
 
-      tryPlay();
+    activeHero.muted = true;
+    activeHero.defaultMuted = true;
+    activeHero.loop = true;
+    activeHero.playsInline = true;
 
-      var triggerEvents = ['click', 'touchstart', 'scroll', 'mousemove', 'keydown'];
-      function onGesture() {
-        v.play().then(function() {
-          triggerEvents.forEach(function(evt) {
-            window.removeEventListener(evt, onGesture);
-          });
-        }).catch(function() {});
-      }
+    // IntersectionObserver: Pause video when scrolled out of viewport (eliminates scroll lag)
+    if ('IntersectionObserver' in window) {
+      var heroSection = activeHero.closest('.elementor-element-4f20d1d4, .elementor-element-3208b54');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            activeHero.play().catch(function() {});
+          } else {
+            activeHero.pause();
+          }
+        });
+      }, { threshold: 0.1 });
+      if (heroSection) observer.observe(heroSection);
+    }
 
-      triggerEvents.forEach(function(evt) {
-        window.addEventListener(evt, onGesture, { passive: true });
+    function playActive() {
+      activeHero.play().catch(function() {});
+    }
+
+    activeHero.addEventListener('canplay', playActive, { once: true });
+    playActive();
+
+    // User gesture resume (only click, touch, or scroll - NO mousemove)
+    var resumeEvents = ['click', 'touchstart', 'scroll'];
+    function onFirstInteraction() {
+      playActive();
+      resumeEvents.forEach(function(evt) {
+        window.removeEventListener(evt, onFirstInteraction);
       });
+    }
+    resumeEvents.forEach(function(evt) {
+      window.addEventListener(evt, onFirstInteraction, { passive: true, once: true });
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeroVideos);
+    document.addEventListener('DOMContentLoaded', initOptimizedHeroVideo);
   } else {
-    initHeroVideos();
+    initOptimizedHeroVideo();
   }
 })();
 </script>
