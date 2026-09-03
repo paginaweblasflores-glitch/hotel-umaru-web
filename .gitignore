@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Production build output
+dist/
+
+# Logs & temp directories
+*.log
+.agents/
+tmp_pdf_text/
+.DS_Store
+Thumbs.db

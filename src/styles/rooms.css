@@ -1,0 +1,237 @@
+/* Rooms Showcase & About Hotel Styles - Hotel Umaru */
+
+/* Sección Sobre Nosotros / Esencia */
+.about-section {
+  background-color: var(--color-bg-main);
+  padding-top: 110px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-image-wrap {
+  position: relative;
+}
+
+.about-image {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.about-badge {
+  position: absolute;
+  bottom: -24px;
+  right: -24px;
+  background-color: var(--color-dark);
+  color: #FFFFFF;
+  padding: 24px 30px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--color-primary);
+  box-shadow: var(--shadow-md);
+  max-width: 240px;
+}
+
+.about-badge strong {
+  display: block;
+  font-size: 1.8rem;
+  font-family: var(--font-heading);
+  color: var(--color-primary-light);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.about-badge span {
+  font-size: 0.85rem;
+  color: #CCCCCC;
+  line-height: 1.4;
+}
+
+.about-content h2 {
+  font-size: 2.4rem;
+  margin-bottom: 22px;
+}
+
+.about-text {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 36px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(197, 168, 128, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-dark);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.feature-item h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.feature-item p {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Sección Habitaciones */
+.rooms-section {
+  background-color: var(--color-bg-alt);
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+}
+
+.room-card {
+  background-color: #FFFFFF;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+}
+
+.room-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.1);
+  border-color: rgba(197, 168, 128, 0.6);
+}
+
+.room-image-wrap {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+}
+
+.room-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.room-card:hover .room-image {
+  transform: scale(1.05);
+}
+
+.room-price-tag {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: rgba(26, 26, 26, 0.92);
+  color: #FFFFFF;
+  padding: 8px 16px;
+  border-radius: var(--radius-xs);
+  backdrop-filter: blur(4px);
+  border-left: 3px solid var(--color-primary);
+  text-align: right;
+}
+
+.room-price-tag .amount {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary-light);
+  line-height: 1.1;
+}
+
+.room-price-tag .unit {
+  font-size: 0.75rem;
+  color: #BBBBBB;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.room-body {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.room-title {
+  font-size: 1.55rem;
+  margin-bottom: 12px;
+}
+
+.room-description {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+
+.room-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.amenity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #555555;
+  background-color: var(--color-bg-alt);
+  padding: 6px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+}
+
+.amenity-chip svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--color-primary-dark);
+}
+
+.room-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.room-btn {
+  width: 100%;
+}

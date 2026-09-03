@@ -1,0 +1,12 @@
+/* Main Entry Stylesheet - Hotel Umaru */
+@import './styles/variables.css';
+@import './styles/base.css';
+@import './styles/header.css';
+@import './styles/hero.css';
+@import './styles/booking.css';
+@import './styles/rooms.css';
+@import './styles/experiences.css';
+@import './styles/amenities.css';
+@import './styles/gallery.css';
+@import './styles/footer.css';
+@import './styles/responsive.css';

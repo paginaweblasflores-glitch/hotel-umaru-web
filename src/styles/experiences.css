@@ -1,0 +1,99 @@
+/* Experiences & Ayacucho Tourism - Hotel Umaru */
+.experiences-section {
+  background-color: var(--color-dark);
+  color: #FFFFFF;
+}
+
+.experiences-section .section-title {
+  color: #FFFFFF;
+}
+
+.experiences-section .section-description {
+  color: #B0B0B0;
+}
+
+.experiences-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.experience-card {
+  position: relative;
+  height: 420px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform var(--transition-normal);
+}
+
+.experience-card:first-child {
+  grid-column: span 2;
+}
+
+.experience-card:hover {
+  transform: translateY(-6px);
+}
+
+.experience-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.experience-card:hover .experience-image {
+  transform: scale(1.08);
+}
+
+.experience-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  transition: background 0.3s ease;
+}
+
+.experience-card:hover .experience-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.5) 30%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+}
+
+.experience-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: var(--color-primary-light);
+  margin-bottom: 8px;
+}
+
+.experience-title {
+  font-size: 1.65rem;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.experience-desc {
+  font-size: 0.92rem;
+  color: #D6D6D6;
+  line-height: 1.6;
+  opacity: 0.95;
+}

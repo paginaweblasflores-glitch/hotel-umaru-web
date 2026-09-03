@@ -1,0 +1,70 @@
+/* Services & Amenities Styles - Hotel Umaru */
+.amenities-section {
+  background-color: var(--color-bg-main);
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.amenity-card {
+  background-color: var(--color-bg-alt);
+  padding: 40px 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-normal);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.amenity-card:hover {
+  background-color: #FFFFFF;
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-primary);
+}
+
+.amenity-icon-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  transition: all var(--transition-fast);
+}
+
+.amenity-card:hover .amenity-icon-circle {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.amenity-icon-circle svg {
+  width: 30px;
+  height: 30px;
+  fill: var(--color-primary-dark);
+  transition: fill var(--transition-fast);
+}
+
+.amenity-card:hover .amenity-icon-circle svg {
+  fill: #FFFFFF;
+}
+
+.amenity-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.amenity-text {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}

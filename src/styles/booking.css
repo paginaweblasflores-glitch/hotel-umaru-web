@@ -1,0 +1,79 @@
+/* Floating Availability / Booking Bar */
+.booking-section {
+  position: relative;
+  z-index: 10;
+  margin-top: -65px;
+  padding: 0 20px;
+}
+
+.booking-bar-wrapper {
+  max-width: 1080px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  padding: 24px 32px;
+  border: 1px solid var(--color-border);
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booking-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.booking-label svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--color-primary-dark);
+}
+
+.booking-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.booking-input,
+.booking-select {
+  width: 100%;
+  padding: 13px 16px;
+  background-color: var(--color-bg-alt);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-dark);
+  transition: all var(--transition-fast);
+}
+
+.booking-input:focus,
+.booking-select:focus {
+  border-color: var(--color-primary);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.2);
+}
+
+.booking-btn {
+  height: 52px;
+  padding: 0 32px;
+  white-space: nowrap;
+}
